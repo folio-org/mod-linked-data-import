@@ -114,7 +114,7 @@ public class JobServiceImpl implements JobService {
     try {
       var jobExecution = jobRepository.getJobExecution(jobExecutionId);
       if (jobExecution == null) {
-        throw new IllegalArgumentException("Job execution not found for jobExecutionId: " + jobExecutionId);
+        throw new NotFoundException("Job execution not found for jobExecutionId: " + jobExecutionId);
       }
       var status = jobExecution.getStatus();
       if (!status.isRunning()) {

@@ -3,7 +3,6 @@
   <modelVersion>4.0.0</modelVersion>
 
   <name>mod-linked-data-import</name>
-  <groupId>org.folio</groupId>
   <artifactId>mod-linked-data-import</artifactId>
   <version>2.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
@@ -16,10 +15,10 @@
   </licenses>
 
   <parent>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.2</version>
-    <relativePath />
+    <groupId>org.folio</groupId>
+    <artifactId>folio-spring-parent</artifactId>
+    <version>10.1.0-SNAPSHOT</version>
+    <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
   <properties>
@@ -31,7 +30,6 @@
     <swagger.yaml.file>${project.basedir}/src/main/resources/swagger.api/mod-linked-data-import.yaml</swagger.yaml.file>
 
     <!-- Folio dependencies versions -->
-    <folio-spring-base.version>10.1.0-SNAPSHOT</folio-spring-base.version>
     <folio-service-tools.version>6.1.0-SNAPSHOT</folio-service-tools.version>
     <folio-kafka-wrapper.version>4.1.0-SNAPSHOT</folio-kafka-wrapper.version>
     <folio-s3-client.version>3.1.0-SNAPSHOT</folio-s3-client.version>
@@ -52,10 +50,10 @@
     <jsonassert.version>1.5.3</jsonassert.version>
 
     <!-- Plugins versions -->
-    <maven-openapi-generator-plugin.version>7.27.0</maven-openapi-generator-plugin.version>
+    <maven-openapi-generator-plugin.version>7.28.0</maven-openapi-generator-plugin.version>
     <maven-copy-rename-plugin.version>1.0.1</maven-copy-rename-plugin.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
-    <maven-checkstyle-plugin.checkstyle.version>14.4.0</maven-checkstyle-plugin.checkstyle.version>
+    <maven-checkstyle-plugin.checkstyle.version>14.5.0</maven-checkstyle-plugin.checkstyle.version>
     <folio-module-descriptor-validator.version>1.0.1</folio-module-descriptor-validator.version>
   </properties>
 
@@ -63,7 +61,6 @@
     <dependency>
       <groupId>org.folio</groupId>
       <artifactId>folio-spring-base</artifactId>
-      <version>${folio-spring-base.version}</version>
     </dependency>
     <dependency>
       <groupId>org.folio</groupId>
@@ -230,7 +227,7 @@
     </dependency>
 
     <dependency>
-      <groupId>com.github.tomakehurst</groupId>
+      <groupId>org.wiremock</groupId>
       <artifactId>wiremock-standalone</artifactId>
       <version>${wiremock.version}</version>
       <scope>test</scope>
@@ -239,7 +236,6 @@
     <dependency>
       <groupId>org.folio</groupId>
       <artifactId>folio-spring-testing</artifactId>
-      <version>${folio-spring-base.version}</version>
       <scope>test</scope>
     </dependency>
 
@@ -472,7 +468,7 @@
             <path>
               <groupId>org.springframework.boot</groupId>
               <artifactId>spring-boot-configuration-processor</artifactId>
-              <version>${project.parent.version}</version>
+              <version>${spring-boot.version}</version>
             </path>
           </annotationProcessorPaths>
         </configuration>
