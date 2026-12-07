@@ -24,6 +24,7 @@ import org.folio.linked.data.imprt.repo.BatchJobExecutionRepo;
 import org.folio.linked.data.imprt.repo.BatchStepExecutionRepo;
 import org.folio.linked.data.imprt.repo.FailedRdfLineRepo;
 import org.folio.linked.data.imprt.repo.ImportResultEventRepo;
+import org.folio.spring.exception.NotFoundException;
 import org.folio.spring.testing.type.UnitTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -333,7 +334,7 @@ class JobServiceImplTest {
 
     // when & then
     assertThatThrownBy(() -> jobInfoService.stopJob(jobExecutionId))
-      .isInstanceOf(IllegalArgumentException.class)
+      .isInstanceOf(NotFoundException.class)
       .hasMessage("Job execution not found for jobExecutionId: 999");
   }
 
